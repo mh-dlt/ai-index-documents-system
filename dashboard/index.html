@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+    <meta
+      name="description"
+      content="ثبت کمپین تبلیغاتی، پایش زنده رویدادهای ایجنت‌ها و گفتگو با هوش مصنوعی."
+    />
+    <meta name="theme-color" content="#f5f2ec" />
+    <title>پنل تبلیغات</title>
+    <script>
+      /* Set the theme before first paint so the page never flashes the wrong shade.
+         Order: saved choice, then ?theme= override, then the system preference. */
+      ;(function () {
+        var theme = null
+        try {
+          theme = window.localStorage.getItem('ads-panel-theme')
+        } catch (error) {
+          /* ignore */
+        }
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = new URLSearchParams(window.location.search).get('theme')
+        }
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light'
+        }
+        document.documentElement.dataset.theme = theme
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#1e1e1e' : '#f5f2ec'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

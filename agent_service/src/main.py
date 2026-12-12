@@ -1,0 +1,1 @@
+from src.worker.consumer.app import app

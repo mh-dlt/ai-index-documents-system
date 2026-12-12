@@ -1,0 +1,31 @@
+[project]
+name = "agent-service"
+version = "0.1.0"
+description = "agent service app"
+requires-python = ">=3.12"
+dependencies = [
+    "aiohttp>=3.14.0",
+    "beanie>=2.1.0",
+    "qdrant-client>=1.12.0",
+    "fastapi>=0.136.3",
+    "fastapi-cli>=0.0.24",
+    "faststream[nats]>=0.7.1",
+    "langchain-core>=0.3.0",
+    "langchain-openai>=0.3.0",
+    "langgraph>=0.2.0",
+    "loguru>=0.7.3",
+    "motor>=3.7.1",
+    "nats-py>=2.15.0",
+    "prometheus-client>=0.25.0",
+    "pydantic>=2.13.4",
+    "pydantic-settings>=2.14.1",
+    "pymongo>=4.17.0",
+    "sqlalchemy>=2.0.0",
+    "sentence-transformers>=3.0.0",
+    "minio>=7.2.0",
+    "pymupdf>=1.25.0",
+    "python-docx>=1.1.0",
+]
+
+[[tool.uv.index]]
+url = "https://repo.hmirror.ir/python/simple"

@@ -1,0 +1,49 @@
+[project]
+name = "multimodal-ads-platform"
+version = "0.2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.2",
+    "fastapi-cli>=0.0.34",
+    "langchain>=1.5.2",
+    "langchain-openai>=1.8.8",
+    "chromadb>=1.5.9",
+    "prometheus-client>=0.26.0",
+    "pydantic>=2.14.4",
+    "beanie>=2.2.0",
+    "pymongo>=4.20.2",
+    "python-multipart>=0.0.34",
+    "redis>=8.2.0",
+    "pipdeptree>=4.2.18",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
+    "sentence-transformers>=6.3.0",
+    "faststream[nats]>=0.7.9",
+    "qdrant-client>=1.20.0",
+    "minio>=7.2.20",
+    "pymupdf>=2.2",
+    "python-docx>=1.2.0",
+    "aiobotocore>=3.10.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.25.0",
+    "ruff>=0.16.8",
+]
+
+[tool.ruff]
+line-length = 200
+target-version = "py312"
+extend-exclude = ["backend/_deprecated"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["backend/tests"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true

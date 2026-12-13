@@ -17,32 +17,32 @@ from shared.repo.interface.campaign.i_vector_repo import (
 from shared.repo.interface.campaign.Ifile_repo import (
     IFileRepo,
 )
+from shared.repo.interface.storage.i_storage_repo import (
+    IStorageRepo,
+)
 from shared.schemas.operation.operation_output import (
     OperationOutput,
 )
-
-from src.repo.interface.i_storage_repo import IStorageRepo
 
 
 class DeleteFile:
 
     def __init__(
         self,
-        campaign_repo: ICampaignRepo,
         file_repo: IFileRepo,
+        campaign_repo: ICampaignRepo,
         storage_repo: IStorageRepo,
         vector_repo: IVectorRepo,
     ):
 
-        self.campaign_repo = campaign_repo
         self.file_repo = file_repo
+        self.campaign_repo = campaign_repo
         self.storage_repo = storage_repo
         self.vector_repo = vector_repo
 
     async def execute(
         self,
         file_id: str,
-        bucket_name: str,
     ) -> OperationOutput:
 
         try:
@@ -50,7 +50,6 @@ class DeleteFile:
             campaign: CampaignModel = await self.campaign_repo.get_by_id(str(file.campaign_id))
 
             result = await self.storage_repo.delete_object(
-                bucket_name,
                 f"{campaign.id}/{file.name}",
             )
 

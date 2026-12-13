@@ -9,10 +9,8 @@ from minio import Minio
 from minio.deleteobjects import DeleteObject
 from urllib3 import BaseHTTPResponse, HTTPHeaderDict
 
-from src.infra.schemas.storage.minio_client import (
-    MinioParams,
-)
-from src.repo.interface.i_storage_repo import IStorageRepo
+from shared.infra.schemas.storage.minio_client import MinioParams
+from shared.repo.interface.storage.i_storage_repo import IStorageRepo
 
 
 class MinioRepo(IStorageRepo):
@@ -28,13 +26,12 @@ class MinioRepo(IStorageRepo):
 
     async def setup_bucket(
         self,
-        bucket_name: str,
     ) -> bool:
 
-        if not self.client.bucket_exists(bucket_name):
-            self.client.make_bucket(bucket_name)
+        if not self.client.bucket_exists(self.params.bucket):
+            self.client.make_bucket(self.params.bucket)
             self.client.set_bucket_policy(
-                bucket_name,
+                self.params.bucket,
                 json.dumps(
                     {
                         "Version": "2012-10-17",
@@ -43,13 +40,13 @@ class MinioRepo(IStorageRepo):
                                 "Effect": "Allow",
                                 "Principal": {"AWS": ["*"]},
                                 "Action": ["s3:GetBucketLocation", "s3:ListBucket"],
-                                "Resource": [f"arn:aws:s3:::{bucket_name}"]
+                                "Resource": [f"arn:aws:s3:::{self.params.bucket}"]
                             },
                             {
                                 "Effect": "Allow",
                                 "Principal": {"AWS": ["*"]},
                                 "Action": ["s3:GetObject"],
-                                "Resource": [f"arn:aws:s3:::{bucket_name}/*"]
+                                "Resource": [f"arn:aws:s3:::{self.params.bucket}/*"]
                             }
                         ]
                     }
@@ -58,14 +55,13 @@ class MinioRepo(IStorageRepo):
 
     async def path_objects(
         self,
-        bucket_name: str,
         path: str | None = None,
     ) -> list[str | None]:
 
         try:
-            await self.setup_bucket(bucket_name)
+            await self.setup_bucket()
             objects = self.client.list_objects(
-                bucket_name=bucket_name,
+                bucket_name=self.params.bucket,
                 prefix=path,
                 recursive=True,
             )
@@ -76,7 +72,6 @@ class MinioRepo(IStorageRepo):
 
     async def upload_object(
         self,
-        bucket_name: str,
         path: str,
         file: tempfile.SpooledTemporaryFile | str,
         file_size: int | None = None,
@@ -84,14 +79,14 @@ class MinioRepo(IStorageRepo):
     ) -> bool:
 
         try:
-            await self.setup_bucket(bucket_name)
+            await self.setup_bucket()
             if isinstance(file, tempfile.SpooledTemporaryFile):
                 if file_size and content_type:
-                    self.client.put_object(bucket_name, path, file, file_size, content_type)
+                    self.client.put_object(self.params.bucket, path, file, file_size, content_type)
                 else:
                     return False
             elif isinstance(file, str):
-                self.client.fput_object(bucket_name, path, file)
+                self.client.fput_object(self.params.bucket, path, file)
 
             return True
         except minio.error.S3Error as e:
@@ -100,65 +95,60 @@ class MinioRepo(IStorageRepo):
 
     async def get_object_stat(
         self,
-        bucket_name: str,
         path: str,
     ) -> HTTPHeaderDict | None:
 
         try:
-            await self.setup_bucket(bucket_name)
-            return self.client.stat_object(bucket_name, path).metadata
+            await self.setup_bucket()
+            return self.client.stat_object(self.params.bucket, path).metadata
         except minio.error.S3Error as e:
             print(f"Error: {e}")
             return None
 
     async def get_object(
         self,
-        bucket_name: str,
         path: str,
     ) -> BaseHTTPResponse:
 
         try:
-            await self.setup_bucket(bucket_name)
-            return self.client.get_object(bucket_name, path)
+            await self.setup_bucket()
+            return self.client.get_object(self.params.bucket, path)
         except minio.error.S3Error as e:
             print(f"Error: {e}")
             return False
 
     async def get_presigned_object(
         self,
-        bucket_name: str,
         path: str,
     ) -> BaseHTTPResponse:
 
         try:
-            await self.setup_bucket(bucket_name)
-            return self.client.presigned_get_object(bucket_name, path, timedelta(hours=1))
+            await self.setup_bucket()
+            return self.client.presigned_get_object(self.params.bucket, path, timedelta(hours=1))
         except minio.error.S3Error as e:
             print(f"Error: {e}")
             return False
 
     async def get_url(
         self,
-        bucket_name: str,
         path: str,
     ) -> str:
 
         try:
-            await self.setup_bucket(bucket_name)
-            return self.client.get_presigned_url("GET", bucket_name, path)
+            await self.setup_bucket()
+            return self.client.get_presigned_url("GET", self.params.bucket, path)
         except minio.error.S3Error as e:
             print(f"Error: {e}")
             return False
 
     async def delete_object(
         self,
-        bucket_name: str,
         path: str,
     ) -> bool:
 
         try:
-            await self.setup_bucket(bucket_name)
-            self.client.remove_object(bucket_name, path)
+            await self.setup_bucket()
+            self.client.remove_object(self.params.bucket, path)
             return True
         except minio.error.S3Error as e:
             print(f"Error: {e}")
@@ -166,7 +156,6 @@ class MinioRepo(IStorageRepo):
 
     async def upload_objects(
         self,
-        bucket_name: str,
         s3_path: str,
         path: str,
     ) -> bool:
@@ -177,7 +166,7 @@ class MinioRepo(IStorageRepo):
                     local_file = os.path.join(root, file)
                     object_name = os.path.relpath(local_file, path)
                     await self.upload_object(
-                        bucket_name,
+                        self.params.bucket,
                         s3_path + "/" + object_name,
                         local_file,
                     )
@@ -189,16 +178,15 @@ class MinioRepo(IStorageRepo):
 
     async def clean_dir(
         self,
-        bucket_name: str,
         path: str | None = None,
     ) -> bool:
 
         try:
-            await self.setup_bucket(bucket_name)
-            objects_list = await self.path_objects(bucket_name, path)
+            await self.setup_bucket()
+            objects_list = await self.path_objects(path)
             delete_list = [ DeleteObject(name=i) for i in objects_list ]
             if delete_list:
-                errors = self.client.remove_objects(bucket_name, delete_list)
+                errors = self.client.remove_objects(self.params.bucket, delete_list)
                 for err in errors:
                     print(err)
 
@@ -209,14 +197,13 @@ class MinioRepo(IStorageRepo):
 
     async def delete_objects(
         self,
-        bucket_name: str,
         path: str,
     ) -> bool:
 
         try:
-            clean = await self.clean_dir(bucket_name, path)
+            clean = await self.clean_dir(path)
             if clean:
-                clean = await self.delete_object(bucket_name, path)
+                clean = await self.delete_object(path)
 
             return clean
         except minio.error.S3Error as e:
@@ -225,7 +212,6 @@ class MinioRepo(IStorageRepo):
 
     async def stream_file(
         self,
-        bucket: str,
         path: str,
         chunk_size=1024 * 1024,
     ):
@@ -240,7 +226,7 @@ class MinioRepo(IStorageRepo):
         ) as s3:
 
             response = await s3.get_object(
-                Bucket=bucket,
+                Bucket=self.params.bucket,
                 Key=path,
             )
 

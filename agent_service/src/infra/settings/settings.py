@@ -8,7 +8,7 @@ from shared.infra.schemas.broker.nats import NatsParams
 from shared.infra.schemas.database.mongodb import MongodbParams
 from shared.infra.schemas.database.qdrant import QdrantParams
 from shared.infra.schemas.llm.llm_params import LLMParams
-from src.infra.schemas.storage.minio_client import MinioParams
+from shared.infra.schemas.storage.minio_client import MinioParams
 
 
 class Settings(BaseSettings):

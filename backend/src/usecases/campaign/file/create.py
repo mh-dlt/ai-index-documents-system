@@ -17,7 +17,7 @@ from shared.repo.interface.campaign.Ifile_repo import (
     IFileRepo,
 )
 
-from src.repo.interface.i_storage_repo import IStorageRepo
+from shared.repo.interface.storage.i_storage_repo import IStorageRepo
 from src.schemas.campaign.create_file_input import (
     CreateFileInput,
     FileInput,
@@ -28,8 +28,8 @@ class CreateFile:
 
     def __init__(
         self,
-        campaign_repo: ICampaignRepo,
         file_repo: IFileRepo,
+        campaign_repo: ICampaignRepo,
         storage_repo: IStorageRepo,
     ):
 
@@ -39,7 +39,6 @@ class CreateFile:
 
     async def execute(
         self,
-        bucket_name: str,
         entity: CreateFileInput,
         files: list[FileInput],
     ) -> FileModel:
@@ -63,7 +62,6 @@ class CreateFile:
 
                 try:
                     result = await self.storage_repo.upload_object(
-                        bucket_name,
                         object_name,
                         file.file,
                         file.size,
@@ -74,7 +72,7 @@ class CreateFile:
                 except:
                     if file_model.id:
                         await self.file_repo.delete_by_id(file_model.id)
-                    await self.storage_repo.delete_object(bucket_name, object_name)
+                    await self.storage_repo.delete_object(object_name)
 
             return file_model
         except AppBaseException:

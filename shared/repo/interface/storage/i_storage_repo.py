@@ -7,15 +7,12 @@ from urllib3 import BaseHTTPResponse, HTTPHeaderDict
 class IStorageRepo(ABC):
 
     @abstractmethod
-    async def setup_bucket(
-        bucket_name: str,
-    ) -> bool:
+    async def setup_bucket() -> bool:
 
         raise NotImplementedError
 
     @abstractmethod
     async def path_objects(
-        bucket_name: str,
         path: str | None = None,
     ) -> list[str]:
 
@@ -23,7 +20,6 @@ class IStorageRepo(ABC):
 
     @abstractmethod
     async def upload_object(
-        bucket_name: str,
         path: str,
         file: tempfile.SpooledTemporaryFile | str,
         file_size: int | None = None,
@@ -34,7 +30,6 @@ class IStorageRepo(ABC):
 
     @abstractmethod
     async def get_object_stat(
-        bucket_name: str,
         path: str,
     ) -> HTTPHeaderDict | None:
 
@@ -42,7 +37,6 @@ class IStorageRepo(ABC):
 
     @abstractmethod
     async def get_object(
-        bucket_name: str,
         path: str,
     ) -> BaseHTTPResponse:
 
@@ -51,7 +45,6 @@ class IStorageRepo(ABC):
     @abstractmethod
     async def get_presigned_object(
         self,
-        bucket_name: str,
         path: str,
     ) -> BaseHTTPResponse:
 
@@ -59,7 +52,6 @@ class IStorageRepo(ABC):
 
     @abstractmethod
     async def get_url(
-        bucket_name: str,
         path: str,
     ) -> str:
 
@@ -67,7 +59,6 @@ class IStorageRepo(ABC):
 
     @abstractmethod
     async def delete_object(
-        bucket_name: str,
         path: str,
     ) -> bool:
 
@@ -75,7 +66,6 @@ class IStorageRepo(ABC):
 
     @abstractmethod
     async def upload_objects(
-        bucket_name: str,
         s3_path: str,
         path: str,
     ) -> bool:
@@ -84,7 +74,6 @@ class IStorageRepo(ABC):
 
     @abstractmethod
     async def clean_dir(
-        bucket_name: str,
         path: str | None = None,
     ) -> bool:
 
@@ -92,7 +81,6 @@ class IStorageRepo(ABC):
 
     @abstractmethod
     async def delete_objects(
-        bucket_name: str,
         path: str,
     ) -> bool:
 

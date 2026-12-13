@@ -11,13 +11,13 @@ from shared.repo.interface.campaign.i_vector_repo import (
 from shared.repo.interface.campaign.Ifile_repo import (
     IFileRepo,
 )
+from shared.repo.interface.storage.i_storage_repo import IStorageRepo
 from shared.usecases.campaign.vector import VectorService
 from src.agents.graph.init_state import init_state
 from src.agents.graph.workflow import build_graph
 from src.agents.llm.factory import create_llm
 from src.agents.workspace.manager import WorkspaceManager
 from src.infra.settings.settings import settings
-from src.repo.interface.i_storage_repo import IStorageRepo
 from src.usecases.campaign.campaign import CampaignService
 from src.usecases.event.event import EventService
 
@@ -38,7 +38,7 @@ class RunAgent:
         self.campaign = CampaignService(campaign_repo)
         self.vectors = VectorService(vector_repo)
         self.events = EventService(event_repo)
-        self.workspace = WorkspaceManager(storage_repo, settings.MINIO.bucket)
+        self.workspace = WorkspaceManager(storage_repo)
 
         self.graph = build_graph(
             llm,

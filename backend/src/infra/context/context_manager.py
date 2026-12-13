@@ -14,7 +14,7 @@ from shared.infra.bootstrap.database import (
 from src.infra.bootstrap.database import (
     init_database_client,
 )
-from src.infra.bootstrap.storage import (
+from shared.infra.bootstrap.storage import (
     init_storage_client,
     terminate_storage_client,
 )

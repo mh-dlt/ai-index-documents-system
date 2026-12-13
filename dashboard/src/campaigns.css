@@ -16,7 +16,7 @@
 .campaigns-page__header h1 {
   margin: .25rem 0;
   font-size: clamp(2.1rem, 6cqi, 4rem);
-  font-weight: 780;
+  font-weight: 640; letter-spacing: -0.02em;
   line-height: 1.15;
 }
 
@@ -26,7 +26,7 @@
   gap: .55rem;
   color: var(--accent);
   font-size: .79rem;
-  font-weight: 720;
+  font-weight: 550;
 }
 
 .campaigns-page__eyebrow::before {
@@ -99,7 +99,7 @@
 .campaigns-summary dd {
   margin: 0;
   font-size: 1.6rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
 }
 
@@ -125,7 +125,7 @@
 .campaigns-ledger__header h2 {
   margin: 0;
   font-size: 1.05rem;
-  font-weight: 750;
+  font-weight: 600;
 }
 
 .campaigns-ledger__count {
@@ -280,7 +280,7 @@
   background: var(--surface-2);
   color: var(--muted);
   font-size: .74rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .campaigns-table thead th:nth-child(1) { inline-size: 24%; }
@@ -310,7 +310,7 @@
   gap: .4rem;
   max-inline-size: 100%;
   color: var(--ink);
-  font-weight: 730;
+  font-weight: 550;
   line-height: 1.5;
   text-decoration: none;
 }
@@ -382,10 +382,11 @@
 
 .campaigns-state {
   display: grid;
-  justify-items: start;
+  justify-items: center;
   gap: .65rem;
   padding: 1.6rem var(--ledger-pad) 1.8rem;
   border-block-start: 1px solid var(--line);
+  text-align: center;
 }
 
 .campaigns-state__icon,
@@ -412,7 +413,7 @@
 
 .campaigns-state h3 {
   font-size: .97rem;
-  font-weight: 710;
+  font-weight: 550;
 }
 
 .campaigns-state p,
@@ -475,7 +476,7 @@
 .campaigns-confirm h2 {
   margin-block: .65rem .35rem;
   font-size: 1.25rem;
-  font-weight: 750;
+  font-weight: 600;
 }
 
 .campaigns-confirm p.campaigns-confirm__error {
@@ -547,7 +548,7 @@
     display: block;
     color: var(--muted);
     font-size: .73rem;
-    font-weight: 650;
+    font-weight: 500;
   }
 }
 

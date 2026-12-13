@@ -32,6 +32,7 @@ def create_vector_data_node(
         context = context_manager.build_context(
             campaign=campaign,
             file_text=file_text,
+            file_name=file_name,
         )
 
         try:

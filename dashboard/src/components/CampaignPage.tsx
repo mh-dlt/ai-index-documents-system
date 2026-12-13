@@ -174,7 +174,6 @@ export function CampaignPage({ campaignId, onEdited, onDeleted }: Props) {
 
       {!loading && campaign && (
         <div className="cd-layout">
-          <EventFeed items={items} status={status} />
           <div className="cd-side">
             <section className="cd-panel" aria-labelledby="cd-brief-title">
               <div className="cd-panel-head">
@@ -221,6 +220,8 @@ export function CampaignPage({ campaignId, onEdited, onDeleted }: Props) {
 
             <CampaignFiles key={campaignId} campaignId={campaignId} />
           </div>
+          {/* آخر در DOM: در فارسی (RTL) ستون دوم سمت چپ و در انگلیسی (LTR) سمت راست می‌افتد */}
+          <EventFeed items={items} status={status} />
         </div>
       )}
 

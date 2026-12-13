@@ -2,12 +2,12 @@ import posixpath
 
 from urllib3 import BaseHTTPResponse
 
+from shared.repo.interface.storage.i_storage_repo import IStorageRepo
 from src.agents.workspace.exceptions import (
     FileTooLargeError,
     UnsafePathError,
 )
 from src.agents.workspace.safety import ensure_inside
-from src.repo.interface.i_storage_repo import IStorageRepo
 
 
 class WorkspaceManager:
@@ -15,11 +15,9 @@ class WorkspaceManager:
     def __init__(
         self,
         storage_repo: IStorageRepo,
-        bucket_name: str,
         max_file_size: int = 5 * 1024 * 1024,
     ):
         self.storage_repo = storage_repo
-        self.bucket_name = bucket_name
         self.max_file_size = max_file_size
 
     def project_root(
@@ -66,10 +64,7 @@ class WorkspaceManager:
             campaign_id
         )
 
-        objects = await self.storage_repo.path_objects(
-            self.bucket_name,
-            root,
-        )
+        objects = await self.storage_repo.path_objects(root)
 
         return [
             object_name[len(root) + 1:]
@@ -88,10 +83,7 @@ class WorkspaceManager:
             relative_path,
         )
 
-        response: BaseHTTPResponse = await self.storage_repo.get_object(
-            self.bucket_name,
-            path,
-        )
+        response: BaseHTTPResponse = await self.storage_repo.get_object(path)
 
         if not response:
             raise FileNotFoundError(

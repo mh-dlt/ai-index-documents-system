@@ -10,7 +10,7 @@ from shared.infra.schemas.database.qdrant import (
     Qdrant_Client,
 )
 
-from src.infra.schemas.storage.minio_client import (
+from shared.infra.schemas.storage.minio_client import (
     MinioClient,
 )
 

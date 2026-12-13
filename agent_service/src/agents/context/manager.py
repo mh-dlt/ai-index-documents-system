@@ -13,6 +13,7 @@ class ContextManager:
         event: AgentEventType | None = None,
         campaign: CampaignModel | None = None,
         file_text: str | None = None,
+        file_name: str | None = None,
     ) -> AgentContext:
 
         return AgentContext(
@@ -20,4 +21,5 @@ class ContextManager:
             event=event,
             campaign=campaign,
             file_text=file_text,
+            file_name=file_name,
         )

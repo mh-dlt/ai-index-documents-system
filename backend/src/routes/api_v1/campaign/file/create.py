@@ -14,13 +14,16 @@ from shared.infra.exceptions.exceptions import (
 from shared.repo.interface.campaign.i_campaign_repo import (
     ICampaignRepo,
 )
-from shared.repo.interface.campaign.Ifile_repo import IFileRepo
+from shared.repo.interface.campaign.Ifile_repo import (
+    IFileRepo,
+)
+from shared.repo.interface.storage.i_storage_repo import (
+    IStorageRepo,
+)
 
 from src.gateway.internal.interface.i_agent_service import (
     IAgentService,
 )
-from src.infra.settings.settings import settings
-from src.repo.interface.i_storage_repo import IStorageRepo
 from src.routes.depends.agent_service_depend import (
     agent_service_depend,
 )
@@ -53,8 +56,8 @@ from ._router import router
 async def create(
     entity: CreateFileInput = Query(...),
     files: list[UploadFile] = File(None),
-    campaign_repo: ICampaignRepo = Depends(campaign_repo_depend),
     file_repo: IFileRepo = Depends(campaign_file_repo_depend),
+    campaign_repo: ICampaignRepo = Depends(campaign_repo_depend),
     storage_repo: IStorageRepo = Depends(storage_repo_depend),
     agent_service: IAgentService = Depends(agent_service_depend),
 ):
@@ -69,9 +72,9 @@ async def create(
             ) for f in files or []
         ]
 
-        create_file_usecase = CreateFile(campaign_repo, file_repo, storage_repo)
+        create_file_usecase = CreateFile(file_repo, campaign_repo, storage_repo)
 
-        output = await create_file_usecase.execute(settings.MINIO.bucket, entity, files)
+        output = await create_file_usecase.execute(entity, files)
 
         if output.id:
             await agent_service.register_ad(str(output.campaign_id), CampaignPipeline.DOCUMENTS)

@@ -46,7 +46,7 @@ def create_documents_node(
         try:
             tools = create_document_tools(campaign_id, workspace, agent.llm)
             result = await agent.run(file.name, tools)
-        except Exception:
+        except Exception as ex:
             result = None
 
         event = AgentEventType.AGENT_COMPLETED if result else AgentEventType.AGENT_FAILED

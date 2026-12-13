@@ -1,9 +1,11 @@
 from fastapi import Depends
 from minio import Minio
+from shared.repo.interface.storage.i_storage_repo import (
+    IStorageRepo,
+)
+from shared.repo.storage.minio_repo import MinioRepo
 
 from src.infra.context.app_context import AppContext
-from src.repo.interface.i_storage_repo import IStorageRepo
-from src.repo.storage.minio_repo import MinioRepo
 
 
 def storage_client_depend():

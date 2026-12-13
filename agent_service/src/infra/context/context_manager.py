@@ -11,7 +11,7 @@ from shared.infra.database.mongodb.collections.event import (
 from shared.infra.database.mongodb.collections.file import (
     FileCollection,
 )
-from src.infra.bootstrap.storage import (
+from shared.infra.bootstrap.storage import (
     init_storage_client,
     terminate_storage_client,
 )

@@ -5,10 +5,10 @@ from faststream import Depends
 from agent_service.src.schemas.campaign.register_campaign_input import RegisterCampaignInput
 from shared.infra.exceptions.exceptions import AppBaseException
 from shared.repo.interface.campaign.i_campaign_repo import ICampaignRepo
-from shared.repo.interface.campaign.i_vector_repo import IVectorRepo
 from shared.repo.interface.campaign.i_event_repo import IEventRepo
+from shared.repo.interface.campaign.i_vector_repo import IVectorRepo
 from shared.repo.interface.campaign.Ifile_repo import IFileRepo
-from src.repo.interface.i_storage_repo import IStorageRepo
+from shared.repo.interface.storage.i_storage_repo import IStorageRepo
 from src.usecases.campaign.run import RunAgent
 from src.worker.consumer.nats.broker import client
 from src.worker.depends.repo_depend import campaign_file_repo_depend, campaign_repo_depend, event_repo_depend, vector_repo_depend

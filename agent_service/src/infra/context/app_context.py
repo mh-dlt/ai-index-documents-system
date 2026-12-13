@@ -3,7 +3,7 @@ from typing import ClassVar
 from shared.infra.schemas.broker.nats import NatsClient
 from shared.infra.schemas.database.mongodb import MongodbClient
 from shared.infra.schemas.database.qdrant import Qdrant_Client
-from src.infra.schemas.storage.minio_client import MinioClient
+from shared.infra.schemas.storage.minio_client import MinioClient
 
 
 class AppContext(type):

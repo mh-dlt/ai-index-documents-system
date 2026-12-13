@@ -1,6 +1,6 @@
 from minio import Minio
 
-from src.infra.schemas.storage.minio_client import (
+from shared.infra.schemas.storage.minio_client import (
     MinioClient,
     MinioParams,
 )

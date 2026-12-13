@@ -15,7 +15,7 @@ from shared.infra.schemas.database.qdrant import (
 )
 from shared.infra.schemas.llm.llm_params import LLMParams
 
-from src.infra.schemas.storage.minio_client import (
+from shared.infra.schemas.storage.minio_client import (
     MinioParams,
 )
 

@@ -9,10 +9,13 @@ from shared.infra.exceptions.exceptions import (
 from shared.repo.interface.campaign.i_campaign_repo import (
     ICampaignRepo,
 )
-from shared.repo.interface.campaign.Ifile_repo import IFileRepo
+from shared.repo.interface.campaign.Ifile_repo import (
+    IFileRepo,
+)
+from shared.repo.interface.storage.i_storage_repo import (
+    IStorageRepo,
+)
 
-from src.infra.settings.settings import settings
-from src.repo.interface.i_storage_repo import IStorageRepo
 from src.routes.depends.repo.campaign_repo_depend import (
     campaign_file_repo_depend,
     campaign_repo_depend,
@@ -37,13 +40,13 @@ from ._router import router
 )
 async def get_url(
     file_id: str = Query(...),
-    campaign_repo: ICampaignRepo = Depends(campaign_repo_depend),
     file_repo: IFileRepo = Depends(campaign_file_repo_depend),
+    campaign_repo: ICampaignRepo = Depends(campaign_repo_depend),
     storage_repo: IStorageRepo = Depends(storage_repo_depend),
 ):
     try:
-        get_file_url_usecase = GetFileUrl(campaign_repo, file_repo, storage_repo)
-        output = await get_file_url_usecase.execute(file_id, settings.MINIO.bucket)
+        get_file_url_usecase = GetFileUrl(file_repo, campaign_repo, storage_repo)
+        output = await get_file_url_usecase.execute(file_id)
         return {"url": output}
     except AppBaseException as ex:
         raise HTTPException(status_code=ex.status_code, detail=str(ex))
